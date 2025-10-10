@@ -8,6 +8,7 @@ class Api {
     http.Response response = await http.get(Uri.parse(url));
     if (response.statusCode == 200) {
       List<dynamic> data = jsonDecode(response.body);
+      return data;
     }
   }
 

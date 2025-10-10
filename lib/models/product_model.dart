@@ -17,7 +17,7 @@ class ProductModel {
     required this.rating,
   });
 
-  factory ProductModel.fromJson( jsonData) {
+  factory ProductModel.fromJson(jsonData) {
     return ProductModel(
       id: jsonData['id'],
       title: jsonData['title'],
@@ -25,7 +25,7 @@ class ProductModel {
       description: jsonData['description'],
       category: jsonData['category'],
       image: jsonData['image'],
-      rating: Rating.fromJson(jsonData['rating']),
+      rating: Rating.fromJson(jsonData['rating']), 
     );
   }
 }
@@ -36,9 +36,9 @@ class Rating {
 
   Rating({required this.rate, required this.count});
 
-  factory Rating.fromJson(jsonData ) {
+  factory Rating.fromJson(jsonData) {
     return Rating(
-      rate: (jsonData['rate'] ),
+      rate: (jsonData['rate'] as num).toDouble(), 
       count: jsonData['count'],
     );
   }

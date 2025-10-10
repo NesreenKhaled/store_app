@@ -24,10 +24,13 @@ class HomePage extends StatelessWidget {
         ],
       ),
       body: FutureBuilder(
-
         future: AllProductsServices().getAllProducts(),
         builder: (context, snapshot) {
-          if (snapshot.hasData) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(child: Text('error${snapshot.error}'));
+          } else if (snapshot.hasData) {
             List<ProductModel> products = snapshot.data!;
             return Padding(
               padding: const EdgeInsets.only(left: 16, right: 16, top: 50),
@@ -37,19 +40,17 @@ class HomePage extends StatelessWidget {
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 3,
                 ),
-                itemCount: 10,
+                itemCount: products.length, 
                 clipBehavior: Clip.none,
-
                 itemBuilder: (context, index) {
-                  return customCard(product:  products[index],);
+                  return customCard(product: products[index]);
                 },
               ),
             );
           } else {
-            return Center(child: CircularProgressIndicator());
+            return Center(child: Text(' no data'));
           }
         },
-      
       ),
     );
   }
