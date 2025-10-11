@@ -1,7 +1,7 @@
 import 'package:store_app/helpers/api.dart';
 import 'package:store_app/models/product_model.dart';
 
-class UpdateProduct {
+class UpdateProductServices {
   Future<ProductModel> updateProduct({
     required String title,
     required String price,
